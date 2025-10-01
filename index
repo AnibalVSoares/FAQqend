@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manual de Qualificação de Endereços — FAQ</title>
+  <meta name="description" content="Site estático, minimalista e acessível para consulta do FAQ do Manual de Qualificação de Endereços." />
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --bg-soft: #121418;
+      --text: #f5f7fa;
+      --muted: #b9c0cc;
+      --card: #0f1115;
+      --border: rgba(255,255,255,0.08);
+      --accent: #2e7d32; /* verde suave */
+      --accent-2: #0d47a1; /* azul suave (links) */
+      --shadow: 0 10px 24px rgba(0,0,0,0.35);
+      --radius: 12px;
+      --focus: 2px solid #62b36f;
+    }
+    .light {
+      --bg: #fafafa;
+      --bg-soft: #ffffff;
+      --text: #121212;
+      --muted: #3b3f46;
+      --card: #ffffff;
+      --border: rgba(0,0,0,0.08);
+      --accent: #2e7d32;
+      --accent-2: #0d47a1;
+      --shadow: 0 6px 16px rgba(0,0,0,0.12);
+      --focus: 2px solid #0d47a1;
+    }
+    @media (prefers-color-scheme: light) {
+      :root { color-scheme: light; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: linear-gradient(180deg, var(--bg) 85%, transparent);
+      padding-top: 12px;
+      padding-bottom: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      letter-spacing: 0.2px;
+    }
+    .hero .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: transform .15s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn:focus-visible { outline: var(--focus); }
+
+    .search-wrap {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+    .search-input {
+      width: 100%;
+      font-size: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+    }
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus-visible { outline: var(--focus); }
+
+    .results {
+      margin-top: 14px;
+      display: none;
+    }
+    .results[aria-hidden="false"] { display: block; }
+    .result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-top: 8px;
+      transition: transform .12s ease, border-color .2s ease, background .2s ease;
+    }
+    .result-card:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .result-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .result-title {
+      margin: 4px 0;
+      font-weight: 600;
+    }
+    .result-snippet {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    mark { background: rgba(46,125,50,0.25); padding: 0 .15em; border-radius: 4px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .tree {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 10px;
+    }
+
+    .tree-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 6px 6px 10px;
+    }
+    .tree-title { font-weight: 600; }
+
+    .tree-controls { display: flex; gap: 8px; }
+
+    .tree-section {
+      border-top: 1px dashed var(--border);
+      margin-top: 6px;
+      padding-top: 6px;
+    }
+    .section-btn {
+      all: unset;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 8px;
+      border-radius: 10px;
+      transition: background .2s ease;
+    }
+    .section-btn:hover { background: rgba(255,255,255,0.03); }
+    .chevron { width: 16px; height: 16px; display: inline-grid; place-items: center; font-size: 12px; }
+    .section-content { display: none; padding: 0 8px 8px 24px; }
+
+    .question {
+      margin: 6px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .question button {
+      all: unset;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      background: transparent;
+      transition: background .2s ease;
+    }
+    .question button:hover { background: rgba(255,255,255,0.03); }
+    .answer {
+      display: none;
+      padding: 10px 12px 12px;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.05));
+    }
+
+    /* a11y focus outlines */
+    .section-btn:focus-visible, .question button:focus-visible { outline: var(--focus); outline-offset: 2px; }
+
+    /* Responsive */
+    @media (min-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print: tudo expandido e sem interações visuais */
+    @media print {
+      .header, .actions, .search-wrap, .results { display:none !important; }
+      .section-content, .answer { display:block !important; }
+      body { background: white; color: #000; }
+      .tree, .hero { box-shadow: none; border-color: #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="container">
+      <div class="hero" role="banner">
+        <h1 id="titulo">Manual de Qualificação de Endereços — FAQ</h1>
+        <p class="sub" id="subtitulo">Relação Governo Federal ↔ Prestadoras (Telefonia e Energia) • <span id="versao">v1.0</span> • <span id="data-atual"></span></p>
+        <div class="actions">
+          <button class="btn" id="btn-theme" aria-pressed="false" title="Alternar tema">Tema: <span id="theme-label">Escuro</span></button>
+          <button class="btn" id="btn-toggle-all" title="Expandir ou recolher todas as seções">Expandir tudo</button>
+        </div>
+        <div class="search-wrap" role="search">
+          <label for="q" class="visually-hidden">Buscar no FAQ</label>
+          <input id="q" class="search-input" type="search" placeholder="Busque por termos: 'token oauth', 'estrutura CSV', 'LGPD'…" aria-label="Campo de busca" />
+          <button class="btn" id="btn-clear" aria-label="Limpar busca">Limpar</button>
+        </div>
+        <div class="results" id="results" aria-live="polite" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="grid" aria-label="Conteúdo principal">
+      <article class="tree" role="tree" aria-label="FAQ em árvore">
+        <div class="tree-header">
+          <div class="tree-title">Perguntas Frequentes</div>
+          <div class="tree-controls">
+            <!-- espaço para futuros controles -->
+          </div>
+        </div>
+        <div id="tree-root"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="container" style="opacity:.8; font-size:13px; margin-top: 16px;">
+    <hr style="border: 0; border-top: 1px solid var(--border); margin: 8px 0 12px;">
+    <div>Site estático; sem coleta de dados. <span id="rodape-atualizacao"></span></div>
+  </footer>
+
+  <script>
+    // ====== Utilitários ======
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+
+    function todaysDateISO() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2,'0');
+      return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+    }
+
+    function normalize(str='') {
+      return str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    }
+
+    function slugify(str='') {
+      return normalize(str).replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+    }
+
+    function debounce(fn, wait=250) {
+      let t;
+      return (...args) => {
+        clearTimeout(t);
+        t = setTimeout(() => fn.apply(null, args), wait);
+      };
+    }
+
+    // ====== Tema (dark/light) ======
+    const THEME_KEY = 'faq_theme';
+    function setTheme(theme) {
+      const root = document.documentElement;
+      if (theme === 'light') {
+        root.classList.add('light');
+        $('#theme-label').textContent = 'Claro';
+        $('#btn-theme').setAttribute('aria-pressed','true');
+      } else {
+        root.classList.remove('light');
+        $('#theme-label').textContent = 'Escuro';
+        $('#btn-theme').setAttribute('aria-pressed','false');
+      }
+      localStorage.setItem(THEME_KEY, theme);
+    }
+    function toggleTheme() {
+      const current = localStorage.getItem(THEME_KEY) || 'dark';
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    // ====== Dados (INJETAR AQUI DEPOIS) ======
+    // INJETAR FAQ_DATA AQUI
+    // Exemplo opcional:
+    // const MANUAL_META = { titulo: "Manual de Qualificação de Endereços", versao: "v1.0", data: "2025-09-30" };
+
+    // Placeholder de demonstração (removido automaticamente se FAQ_DATA real existir)
+    let DEMO = false;
+    if (typeof FAQ_DATA === 'undefined') {
+      DEMO = true;
+      window.FAQ_DATA = [
+        { section: "Objetivo e Contexto", items: [
+          { q: "Qual a finalidade do manual?", a: "Orientar o envio padronizado de endereços ao Governo, de forma segura e eficiente." },
+          { q: "Quem participa do processo?", a: "MGI, Dataprev, Prestadoras, ANATEL e ANEEL." }
+        ]},
+        { section: "Autenticação e Segurança", items: [
+          { q: "Como obtenho o token OAuth2?", a: "Solicite com client_id e client_secret no endpoint oficial." }
+        ]}
+      ];
+    }
+
+    // ====== Renderização da árvore ======
+    const treeRoot = $('#tree-root');
+
+    function renderTree(data) {
+      treeRoot.innerHTML = '';
+      data.forEach((sec, idx) => {
+        const secSlug = 'sec-' + slugify(sec.section);
+        const sectionEl = document.createElement('section');
+        sectionEl.className = 'tree-section';
+        sectionEl.setAttribute('role','treeitem');
+        sectionEl.setAttribute('aria-expanded','false');
+        sectionEl.id = secSlug;
+
+        const btn = document.createElement('button');
+        btn.className = 'section-btn';
+        btn.type = 'button';
+        btn.setAttribute('aria-controls', secSlug+'-content');
+        btn.setAttribute('aria-expanded','false');
+        btn.innerHTML = `<span class="chevron" aria-hidden="true">►</span><span>${sec.section}</span>`;
+        btn.addEventListener('click', () => toggleSection(sectionEl, btn));
+
+        const content = document.createElement('div');
+        content.className = 'section-content';
+        content.id = secSlug+'-content';
+
+        // Perguntas
+        (sec.items || []).forEach((item, j) => {
+          const qSlug = 'q-' + slugify(item.q);
+          const qWrap = document.createElement('div');
+          qWrap.className = 'question';
+          qWrap.id = qSlug;
+
+          const qBtn = document.createElement('button');
+          qBtn.type = 'button';
+          qBtn.setAttribute('aria-controls', qSlug+'-answer');
+          qBtn.setAttribute('aria-expanded','false');
+          qBtn.textContent = item.q;
+          qBtn.addEventListener('click', () => openQuestion(secSlug, qSlug));
+
+          const ans = document.createElement('div');
+          ans.className = 'answer';
+          ans.id = qSlug+'-answer';
+          ans.innerText = item.a;
+
+          qWrap.appendChild(qBtn);
+          qWrap.appendChild(ans);
+          content.appendChild(qWrap);
+        });
+
+        sectionEl.appendChild(btn);
+        sectionEl.appendChild(content);
+        treeRoot.appendChild(sectionEl);
+      });
+    }
+
+    function toggleSection(sectionEl, btnEl) {
+      const expanded = sectionEl.getAttribute('aria-expanded') === 'true';
+      setSectionExpanded(sectionEl, btnEl, !expanded);
+    }
+
+    function setSectionExpanded(sectionEl, btnEl, value) {
+      sectionEl.setAttribute('aria-expanded', String(value));
+      btnEl.setAttribute('aria-expanded', String(value));
+      const chevron = btnEl.querySelector('.chevron');
+      const content = sectionEl.querySelector('.section-content');
+      if (value) {
+        content.style.display = 'block';
+        chevron.textContent = '▼';
+      } else {
+        content.style.display = 'none';
+        chevron.textContent = '►';
+      }
+    }
+
+    function closeAllQuestionsIn(sectionSlug) {
+      const section = document.getElementById(sectionSlug);
+      if (!section) return;
+      $$('.question', section).forEach(q => {
+        const btn = $('button', q);
+        const ans = $('.answer', q);
+        btn.setAttribute('aria-expanded','false');
+        ans.style.display = 'none';
+      });
+    }
+
+    function openQuestion(sectionSlug, questionSlug) {
+      const section = document.getElementById(sectionSlug);
+      if (!section) return;
+      // abre seção
+      const btn = $('.section-btn', section);
+      setSectionExpanded(section, btn, true);
+
+      // fecha outras da mesma seção
+      closeAllQuestionsIn(sectionSlug);
+
+      // abre a pergunta
+      const wrap = document.getElementById(questionSlug);
+      if (!wrap) return;
+      const qBtn = $('button', wrap);
+      const ans = $('.answer', wrap);
+      qBtn.setAttribute('aria-expanded','true');
+      ans.style.display = 'block';
+
+      // deep link
+      history.replaceState(null, '', '#'+questionSlug);
+
+      // scroll suave
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openSection(sectionSlug) {
+      const sec = document.getElementById(sectionSlug);
+      if (!sec) return;
+      const btn = $('.section-btn', sec);
+      setSectionExpanded(sec, btn, true);
+      history.replaceState(null, '', '#'+sectionSlug);
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ====== Expandir/Recolher todas ======
+    let allExpanded = false;
+    function toggleAll() {
+      allExpanded = !allExpanded;
+      $('#btn-toggle-all').textContent = allExpanded ? 'Recolher tudo' : 'Expandir tudo';
+      $$('.tree-section').forEach(sec => {
+        const btn = $('.section-btn', sec);
+        setSectionExpanded(sec, btn, allExpanded);
+      });
+    }
+
+    // ====== Busca ======
+    function flatDocs(data) {
+      const docs = [];
+      data.forEach((sec, si) => {
+        (sec.items || []).forEach((it, ii) => {
+          docs.push({
+            section: sec.section,
+            q: it.q,
+            a: it.a,
+            sectionSlug: 'sec-' + slugify(sec.section),
+            qSlug: 'q-' + slugify(it.q),
+            orderHint: si // para empates
+          });
+        });
+      });
+      return docs;
+    }
+
+    function highlight(text, terms) {
+      let t = text;
+      terms.forEach(term => {
+        if (!term) return;
+        const re = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig');
+        t = t.replace(re, '<mark>$1</mark>');
+      });
+      return t;
+    }
+
+    function scoreDoc(query, tokens, section, q, a) {
+      const s = normalize(section), nq = normalize(q), na = normalize(a);
+      let score = 0;
+
+      // bônus frase exata
+      const nQuery = normalize(query);
+      if (nq.includes(nQuery)) score += 3;
+      if (na.includes(nQuery)) score += 3;
+
+      tokens.forEach(tok => {
+        if (!tok) return;
+        if (nq.includes(tok)) score += 3;
+        if (na.includes(tok)) score += 2;
+        if (s.includes(tok)) score += 1;
+      });
+      return score;
+    }
+
+    function searchDocs(docs, query) {
+      const nQuery = normalize(query.trim());
+      if (!nQuery) return [];
+      const tokens = nQuery.split(/\s+/);
+      const results = [];
+
+      docs.forEach(d => {
+        const sc = scoreDoc(query, tokens, d.section, d.q, d.a);
+        if (sc > 0) {
+          results.push({ ...d, score: sc });
+        }
+      });
+
+      results.sort((a,b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        if (a.orderHint !== b.orderHint) return a.orderHint - b.orderHint;
+        return a.q.localeCompare(b.q);
+      });
+      return results.slice(0, 8);
+    }
+
+    function renderResults(results, query) {
+      const wrap = $('#results');
+      if (!results.length) {
+        wrap.setAttribute('aria-hidden','true');
+        wrap.innerHTML = '';
+        return;
+      }
+      const terms = normalize(query).split(/\s+/).filter(Boolean);
+      wrap.setAttribute('aria-hidden','false');
+      wrap.innerHTML = results.map(r => {
+        const snippet = r.a.length > 180 ? r.a.slice(0,180)+'…' : r.a;
+        const hSection = highlight(r.section, terms);
+        const hQ = highlight(r.q, terms);
+        const hA = highlight(snippet, terms);
+        return `<div class="result-card" role="link" tabindex="0" data-section="${r.sectionSlug}" data-q="${r.qSlug}">
+          <div class="result-meta">${hSection}</div>
+          <div class="result-title">${hQ}</div>
+          <div class="result-snippet">${hA}</div>
+        </div>`;
+      }).join('');
+
+      $$('.result-card', wrap).forEach(card => {
+        const go = () => openQuestion(card.dataset.section, card.dataset.q);
+        card.addEventListener('click', go);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+        });
+      });
+    }
+
+    // ====== Hash deep-link ======
+    function applyHashOnLoad() {
+      const h = location.hash.replace('#','').trim();
+      if (!h) return;
+      if (h.startsWith('q-')) {
+        // encontrar seção pelo slug da pergunta
+        const qEl = document.getElementById(h);
+        if (qEl) {
+          // procurar ancestral section
+          let sec = qEl.closest('.tree-section');
+          if (sec) openQuestion(sec.id, h);
+        }
+      } else if (h.startsWith('sec-')) {
+        openSection(h);
+      }
+    }
+
+    // ====== Inicialização ======
+    (function init() {
+      // tema
+      const saved = localStorage.getItem(THEME_KEY) || 'dark';
+      setTheme(saved);
+
+      // meta / datas
+      const today = todaysDateISO();
+      $('#data-atual').textContent = today;
+      $('#rodape-atualizacao').textContent = 'Última atualização: ' + (typeof MANUAL_META !== 'undefined' && MANUAL_META.data ? MANUAL_META.data : today);
+      if (typeof MANUAL_META !== 'undefined') {
+        if (MANUAL_META.titulo) $('#titulo').textContent = MANUAL_META.titulo + ' — FAQ';
+        if (MANUAL_META.versao) $('#versao').textContent = MANUAL_META.versao;
+      }
+
+      // render tree
+      renderTree(FAQ_DATA);
+
+      // se havia DEMO, remove aviso ao detectar FAQ real
+      if (!DEMO) {
+        // nada específico aqui, apenas seguimos
+      }
+
+      // eventos
+      $('#btn-theme').addEventListener('click', toggleTheme);
+      $('#btn-toggle-all').addEventListener('click', toggleAll);
+      $('#btn-clear').addEventListener('click', () => {
+        $('#q').value = '';
+        $('#results').setAttribute('aria-hidden','true');
+        $('#results').innerHTML = '';
+        $('#q').focus();
+      });
+
+      const docs = flatDocs(FAQ_DATA);
+      const onSearch = debounce((e) => {
+        const val = typeof e === 'string' ? e : e.target.value;
+        const results = searchDocs(docs, val);
+        renderResults(results, val);
+      }, 250);
+      $('#q').addEventListener('input', onSearch);
+
+      // hash
+      applyHashOnLoad();
+      window.addEventListener('hashchange', applyHashOnLoad);
+
+      // A11y básico de teclado para árvore (navegação simples)
+      document.addEventListener('keydown', (e) => {
+        const focusable = $$('button.section-btn, .question button, .result-card[role="link"]');
+        const i = focusable.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') {
+          const next = focusable[i+1] || focusable[0];
+          next?.focus();
+        } else if (e.key === 'ArrowUp') {
+          const prev = focusable[i-1] || focusable[focusable.length-1];
+          prev?.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
